@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pradhan Mantri Kisan Samman Nidhi</title>
+
+<style>
+/* ===== GLOBAL ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #f1f8e9, #e3f2fd);
+    color: #2c2c2c;
+    line-height: 1.8;
+}
+
+/* ===== HERO ===== */
+.hero {
+    height: 90vh;
+    background:
+        linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+        url("https://images.unsplash.com/photo-1625246333195-78d9c38ad449");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+
+.hero h1 {
+    font-size: 3.4rem;
+}
+
+.hero p {
+    font-size: 1.3rem;
+    max-width: 850px;
+    margin-top: 10px;
+}
+
+/* ===== NAV ===== */
+nav {
+    background: linear-gradient(to right, #2e7d32, #43a047);
+    padding: 15px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav a {
+    color: white;
+    margin: 0 18px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.05rem;
+}
+
+/* ===== SECTION ===== */
+section {
+    max-width: 1100px;
+    margin: 80px auto;
+    padding: 20px;
+    animation: fadeUp 1.2s ease;
+}
+
+section h2 {
+    text-align: center;
+    color: #1b5e20;
+    font-size: 2.4rem;
+    margin-bottom: 30px;
+}
+
+/* ===== CARD ===== */
+.card {
+    background: white;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+}
+
+/* ===== IMAGE BLOCK ===== */
+.image-block {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.image-block img {
+    width: 100%;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* ===== LIST ===== */
+ul {
+    margin-left: 25px;
+}
+
+/* ===== INFO BOX ===== */
+.info-box {
+    background: linear-gradient(to right, #fff8e1, #e8f5e9);
+    border-left: 6px solid #fbc02d;
+    padding: 25px;
+    border-radius: 12px;
+    margin-top: 25px;
+}
+
+.info-box h3 {
+    color: #e65100;
+    margin-bottom: 10px;
+}
+
+/* ===== FOOTER ===== */
+footer {
+    background: linear-gradient(to right, #1b5e20, #2e7d32);
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+/* ===== ANIMATION ===== */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 2.4rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<div class="hero">
+    <div>
+        <h1>Pradhan Mantri Kisan Samman Nidhi</h1>
+        <p>Direct Income Support Scheme for Empowering Indian Farmers</p>
+    </div>
+</div>
+
+<!-- NAV -->
+<nav>
+    <a href="#about">About</a>
+    <a href="#objective">Objectives</a>
+    <a href="#support">Support</a>
+    <a href="#importance">Importance</a>
+    <a href="#example">Example</a>
+</nav>
+
+<!-- ABOUT -->
+<section id="about">
+    <h2>About PM-KISAN</h2>
+    <div class="card">
+        <p>
+            Pradhan Mantri Kisan Samman Nidhi (PM-KISAN) is a Central Government scheme
+            launched in 2019 to provide income support to small and marginal farmers.
+            Under this scheme, eligible farmers receive ₹6,000 per year directly into
+            their bank accounts to support agricultural and household needs.
+        </p>
+    </div>
+
+    <div class="image-block">
+        <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6">
+        <img src="https://images.unsplash.com/photo-1589923188900-85dae523342b">
+    </div>
+</section>
+
+<!-- OBJECTIVES -->
+<section id="objective">
+    <h2>Objectives of PM-KISAN</h2>
+    <div class="card">
+        <ul>
+            <li>Provide assured income support to farmers.</li>
+            <li>Help farmers meet agricultural input expenses.</li>
+            <li>Reduce dependency on informal loans.</li>
+            <li>Improve farmers’ financial stability.</li>
+            <li>Support sustainable agricultural practices.</li>
+        </ul>
+    </div>
+</section>
+
+<!-- SUPPORT -->
+<section id="support">
+    <h2>Support & Benefits</h2>
+    <div class="card">
+        <ul>
+            <li>₹6,000 per year in three equal installments.</li>
+            <li>Direct Benefit Transfer (DBT) to bank accounts.</li>
+            <li>No intermediaries involved.</li>
+            <li>Nationwide coverage.</li>
+            <li>Supports both farming and family needs.</li>
+        </ul>
+    </div>
+
+    <div class="info-box">
+        <h3>💡 Did You Know?</h3>
+        <p>
+            PM-KISAN is one of the largest farmer income support schemes in the world,
+            benefiting over 11 crore farmers across India.
+        </p>
+    </div>
+</section>
+
+<!-- IMPORTANCE -->
+<section id="importance">
+    <h2>Importance of PM-KISAN</h2>
+    <div class="card">
+        <ul>
+            <li>Ensures regular income support for farmers.</li>
+            <li>Improves rural economy and purchasing power.</li>
+            <li>Encourages continued agricultural activity.</li>
+            <li>Helps farmers handle emergencies and crop risks.</li>
+        </ul>
+    </div>
+</section>
+
+<!-- EXAMPLE -->
+<section id="example">
+    <h2>Example & Impact</h2>
+    <div class="card">
+        <p>
+            For example, a small farmer owning one hectare of land receives ₹2,000 every
+            four months. This amount helps in purchasing seeds, fertilizers, or managing
+            household expenses. PM-KISAN has significantly improved the financial
+            confidence of farmers across India.
+        </p>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2025 Pradhan Mantri Kisan Samman Nidhi | Empowering Farmers, Strengthening India</p>
+</footer>
+
+</body>
+</html>

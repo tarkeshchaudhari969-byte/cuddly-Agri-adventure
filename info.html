@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Crop Information</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f4fff6;
+        }
+
+        header {
+            background: linear-gradient(90deg, #2e7d32, #1b5e20);
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 32px;
+        }
+
+        h2 {
+            color: #2e7d32;
+            margin-top: 20px;
+        }
+
+        section {
+            padding: 20px;
+        }
+
+        /* Crop Cards */
+        .crop-card {
+            background: white;
+            padding: 18px;
+            margin: 15px 0;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: 0.3s ease;
+        }
+
+        .crop-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+        }
+
+        .crop-card img {
+            width: 90px;
+        }
+
+        /* Details box */
+        .crop-details {
+            display: none;
+            background-color: #e8f5e9;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 15px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        footer {
+            background-color: #2e7d32;
+            color: white;
+            text-align: center;
+            padding: 12px;
+        }
+
+        .info-item {
+            margin: 8px 0;
+            font-size: 16px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🌾 Crop Information</h1>
+    <p>Click any crop to explore complete details</p>
+</header>
+
+<section>
+    <h2>Available Crops</h2>
+
+    <div id="cropContainer"></div>
+    <div id="cropDetails" class="crop-details"></div>
+</section>
+
+<footer>
+    <p>&copy; 2025 Agriculture e-Library | Crop Information</p>
+</footer>
+
+<script>
+    // ===== CROP DATA WITH MORE INFORMATION + STICKERS =====
+    const crops = [
+        {
+    name: "Rice",
+    season: "Kharif",
+    soil: "Clayey & loamy",
+    states: "West Bengal, Punjab, Uttar Pradesh",
+    temp: "20°C – 35°C",
+    rainfall: "100 – 200 cm",
+    nutrients: "Rich in carbohydrates, moderate protein",
+    sticker: "https://cdn-icons-png.flaticon.com/512/3281/3281414.png"     },
+        {
+        
+        name: "Wheat",
+        season: "Rabi",
+        soil: "Well-drained loamy soil",
+        states: "Punjab, Haryana, Madhya Pradesh",
+        temp: "10°C – 25°C",
+        rainfall: "50 – 100 cm",
+        nutrients: "Carbohydrates, protein, iron",
+        sticker: "https://cdn-icons-png.flaticon.com/512/4151/4151432.png"       
+        },
+        {
+            name: "Maize",
+            season: "Kharif",
+            soil: "Fertile & well-drained",
+            states: "Karnataka, Maharashtra, Bihar",
+            temp: "18°C – 27°C",
+            rainfall: "60 – 120 cm",
+            nutrients: "Fiber, vitamins A, B, E",
+            sticker: "https://img.icons8.com/color/96/corn.png"
+        },
+        {
+            name: "Cotton",
+            season: "Kharif",
+            soil: "Black soil",
+            states: "Gujarat, Maharashtra, Telangana",
+            temp: "21°C – 30°C",
+            rainfall: "50 – 100 cm",
+            nutrients: "Fiber crop → used in textile industry",
+            sticker: "https://img.icons8.com/color/96/cotton.png"
+        },
+        {
+            name: "Sugarcane",
+            season: "Annual",
+            soil: "Loamy & alluvial soil",
+            states: "Uttar Pradesh, Maharashtra, Karnataka",
+            temp: "20°C – 40°C",
+            rainfall: "75 – 150 cm",
+            nutrients: "Rich in sucrose; used for jaggery & sugar",
+            sticker: "https://img.icons8.com/color/96/sugarcane.png"
+        }
+    ];
+
+    const cropContainer = document.getElementById("cropContainer");
+    const cropDetails = document.getElementById("cropDetails");
+
+    // ===== CREATE CARDS =====
+    crops.forEach((crop, index) => {
+        const div = document.createElement("div");
+        div.className = "crop-card";
+        div.innerHTML = `
+            <img src="${crop.sticker}" alt="${crop.name}">
+            <h3>${crop.name}</h3>
+        `;
+        div.onclick = () => showDetails(index);
+        cropContainer.appendChild(div);
+    });
+
+    // ===== SHOW DETAILS =====
+    function showDetails(index) {
+        const crop = crops[index];
+        cropDetails.style.display = "block";
+        cropDetails.innerHTML = `
+            <h2>${crop.name}</h2>
+            <p class="info-item"><strong>Season:</strong> ${crop.season}</p>
+            <p class="info-item"><strong>Soil Type:</strong> ${crop.soil}</p>
+            <p class="info-item"><strong>Major States:</strong> ${crop.states}</p>
+            <p class="info-item"><strong>Best Temperature:</strong> ${crop.temp}</p>
+            <p class="info-item"><strong>Rainfall Needed:</strong> ${crop.rainfall}</p>
+            <p class="info-item"><strong>Nutritional / Economic Value:</strong> ${crop.nutrients}</p>
+        `;
+        window.scrollTo({ top: cropDetails.offsetTop - 20, behavior: "smooth" });
+    }
+</script>
+
+</body>
+</html>
